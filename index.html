@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terrain</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Terrain">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#e4002b; --ink:#1a1a1a; --mut:#666; --line:#e3e3e3; --bg:#f4f4f4; --ok:#137a37; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font:16px/1.35 Roboto, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .O { font-family:Oswald, "Arial Narrow", sans-serif; text-transform:uppercase; }
+  header { background:var(--ink); color:#fff; padding:calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:5; }
+  header img { width:40px; height:40px; border-radius:50%; background:#fff; padding:4px; flex:none; }
+  header .t { flex:1; min-width:0; }
+  header .t b { display:block; font-family:Oswald, sans-serif; font-weight:700; font-size:22px; letter-spacing:1px; text-transform:uppercase; line-height:1.1; }
+  header .t span { font-size:13px; color:#cfcfcf; }
+  header .h { font-family:Oswald, sans-serif; font-weight:600; font-size:28px; }
+  header button { background:none; border:0; color:#fff; font-size:22px; padding:4px; cursor:pointer; }
+  .band { height:8px; background:repeating-linear-gradient(90deg, var(--red) 0 28px, #fff 28px 40px); }
+  main { max-width:620px; margin:0 auto; padding:12px 12px calc(env(safe-area-inset-bottom, 0px) + 28px); display:flex; flex-direction:column; gap:12px; }
+  .card { background:#fff; border-radius:18px; border:2px solid var(--ink); overflow:hidden; }
+  .card > h2 { margin:0; padding:9px 14px; background:var(--ink); color:#fff; font-family:Oswald, sans-serif; font-weight:600; font-size:16px; letter-spacing:1px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .card > h2 small { font-family:Roboto, sans-serif; font-weight:400; text-transform:none; letter-spacing:0; font-size:12px; color:#bdbdbd; }
+  .bd { padding:12px 14px; }
+  .vide { color:var(--mut); font-size:14px; padding:12px 14px; }
+  /* CA */
+  .ca { display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:end; cursor:pointer; }
+  .ca .k { font-size:11.5px; text-transform:uppercase; letter-spacing:.8px; font-weight:700; color:var(--mut); }
+  .ca .big { font-family:Oswald, sans-serif; font-weight:700; font-size:40px; line-height:1; }
+  .ca .mid { font-family:Oswald, sans-serif; font-weight:600; font-size:24px; line-height:1.05; text-align:right; }
+  .ca .s { font-size:13px; color:#444; }
+  .ca .r { text-align:right; }
+  .up { color:var(--ok); } .dn { color:var(--red); }
+  .bar { grid-column:1 / -1; height:10px; border-radius:6px; background:#eee; overflow:hidden; margin-top:4px; }
+  .bar i { display:block; height:100%; background:var(--red); border-radius:6px; }
+  .hrs { grid-column:1 / -1; display:grid; gap:3px; border-top:1px solid var(--line); padding-top:8px; margin-top:4px; }
+  .hrs div { display:grid; grid-template-columns:38px 1fr; align-items:center; gap:6px; font-size:14px; }
+  .hrs div b { font-family:Oswald, sans-serif; font-weight:600; }
+  .hrs div span { position:relative; height:20px; display:flex; align-items:center; }
+  .hrs div span i { position:absolute; left:0; top:3px; bottom:3px; background:#e6e6e6; border-radius:4px; }
+  .hrs div span em { position:relative; font-style:normal; font-weight:700; padding-left:6px; }
+  .hrs div.pass span i { background:#cfcfcf; } .hrs div.now b { color:var(--red); } .hrs div.now span i { background:#ffc2cc; }
+  .more { grid-column:1 / -1; font-size:12px; color:var(--mut); }
+  /* staff */
+  .cnt { display:flex; gap:10px; padding:12px 14px 4px; }
+  .cnt div { flex:1; background:var(--bg); border-radius:12px; padding:8px 10px; text-align:center; }
+  .cnt b { display:block; font-family:Oswald, sans-serif; font-weight:700; font-size:34px; line-height:1; }
+  .cnt span { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; font-weight:700; }
+  .cnt .r b { color:var(--red); }
+  ul.pp { list-style:none; margin:0; padding:4px 14px 10px; }
+  ul.pp li { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:15px; }
+  ul.pp li:first-child { border-top:0; }
+  ul.pp .n { flex:1; min-width:0; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  ul.pp .tg { font-size:11px; font-weight:700; text-transform:uppercase; background:var(--red); color:#fff; border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:2px; }
+  ul.pp .h { color:var(--mut); font-size:13.5px; white-space:nowrap; }
+  ul.pp .f { font-family:Oswald, sans-serif; font-weight:600; font-size:15px; min-width:62px; text-align:right; white-space:nowrap; }
+  ul.pp .f.bt { color:var(--red); }
+  /* arrivants */
+  .arr { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 14px; }
+  .arr div { background:var(--bg); border-radius:14px; padding:10px 12px; border-left:6px solid var(--red); min-width:0; }
+  .arr b { display:block; font-family:Oswald, sans-serif; font-weight:700; font-size:30px; line-height:1; }
+  .arr em { display:block; font-style:normal; font-size:13px; color:var(--red); font-weight:700; margin-top:2px; }
+  .arr span { display:block; font-weight:500; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arr small { display:block; color:var(--mut); font-size:12px; }
+  /* HC */
+  .hc-s { font-size:13px; color:var(--mut); padding:10px 14px 0; }
+  .hc-g { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; padding:10px 14px 14px; }
+  .hc-p { border-radius:12px; background:var(--bg); border-top:7px solid var(--c); padding:8px 6px 10px; text-align:center; }
+  .hc-p span { display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#444; }
+  .hc-p b { display:block; font-family:Oswald, sans-serif; font-weight:700; font-size:34px; line-height:1.05; }
+  .hc-p em { display:block; font-style:normal; font-size:12px; font-weight:700; color:#444; }
+  .hc-p small { display:block; font-size:11px; color:var(--mut); }
+  .hc-p small.gf { color:#8a5a00; font-weight:700; margin-top:3px; }
+  /* TPS */
+  .tabs { display:flex; gap:6px; padding:12px 14px 4px; }
+  .tabs button { flex:1; font:inherit; font-family:Oswald, sans-serif; font-weight:600; font-size:15px; text-transform:uppercase; letter-spacing:.5px; border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:999px; padding:6px 4px; cursor:pointer; }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .tabs button i { font-style:normal; font-size:11px; display:block; font-family:Roboto, sans-serif; text-transform:none; font-weight:500; letter-spacing:0; opacity:.75; }
+  table.tps { width:calc(100% - 28px); margin:6px 14px 4px; border-collapse:collapse; font-size:15px; }
+  table.tps td { padding:8px 0; border-top:1px solid var(--line); }
+  table.tps tr:first-child td { border-top:0; }
+  table.tps td.q { text-align:right; font-family:Oswald, sans-serif; font-weight:700; font-size:22px; white-space:nowrap; }
+  table.tps td.q small { font-family:Roboto, sans-serif; font-weight:500; font-size:12.5px; color:var(--mut); margin-left:4px; }
+  table.tps tr.z td { color:#aaa; } table.tps tr.z td.q { font-weight:500; }
+  table.tps td.c { font-size:11.5px; color:var(--mut); text-align:right; padding-right:10px; white-space:nowrap; }
+  .note { font-size:12px; color:var(--mut); padding:4px 14px 12px; }
+  .foot { font-size:12.5px; color:var(--mut); text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .foot button { font:inherit; background:none; border:0; color:var(--mut); text-decoration:underline; cursor:pointer; }
+  .err { background:#fdebee; color:#8a0016; border:2px solid var(--red); border-radius:14px; padding:10px 14px; font-size:14px; }
+  .err[hidden] { display:none; }
+  #code { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:20; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #code form { background:#fff; border-radius:20px; padding:22px; width:100%; max-width:340px; display:flex; flex-direction:column; gap:12px; text-align:center; }
+  #code img { width:64px; height:64px; margin:0 auto; }
+  #code b { font-family:Oswald, sans-serif; font-size:22px; text-transform:uppercase; }
+  #code p { margin:0; color:var(--mut); font-size:14px; }
+  #code input { font:inherit; font-size:20px; padding:12px; border:2px solid var(--ink); border-radius:12px; text-align:center; }
+  #code button { font:inherit; font-family:Oswald, sans-serif; font-size:18px; text-transform:uppercase; padding:12px; border:0; border-radius:999px; background:var(--red); color:#fff; }
+</style>
+<script src="config.js?v=202612011900"></script>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="KFC">
+  <div class="t"><b>Terrain</b><span id="date"></span></div>
+  <div class="h" id="heure"></div>
+  <button type="button" id="refresh" aria-label="Actualiser">⟳</button>
+</header>
+<div class="band"></div>
+<main>
+  <div class="err" id="err" hidden></div>
+  <section class="card" id="s-ca"><h2>CA <small id="ca-k"></small></h2><div class="bd"><div class="vide">Chargement…</div></div></section>
+  <section class="card" id="s-staff"><h2>Staff présents <small id="st-k"></small></h2><div class="vide">Chargement…</div></section>
+  <section class="card" id="s-arr"><h2>2 prochains arrivants</h2><div class="vide">Chargement…</div></section>
+  <section class="card" id="s-hc"><h2>Quantité HC</h2><div class="vide">Chargement…</div></section>
+  <section class="card" id="s-tps"><h2>TPS <small>sorties de décongélation</small></h2><div class="vide">Chargement…</div></section>
+  <div class="foot"><span id="maj"></span><button type="button" id="oubli">Changer le code</button></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var CLE = 'ter_code', CACHE = 'ter_data', D = null, OUV = false, TAB = null;
+  function $(i) { return document.getElementById(i); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  var EUR = function (v) { return Math.round(v).toLocaleString('fr-FR') + ' €'; };
+  var PCT = function (a, b) { var p = (a / b - 1) * 100; return (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1).replace('.', ',') + ' %'; };
+  var FR = function (x) { return String(x).replace('.', ','); };
+  // journée de service : avant 5 h, on est encore sur la veille
+  function jour() { var d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function minutes() { var d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m < 300 ? m + 1440 : m; }
+  function hm(x) { x = ((x % 1440) + 1440) % 1440; return Math.floor(x / 60) + 'h' + pad(x % 60); }
+  function dans(x) { return x < 60 ? x + ' min' : Math.floor(x / 60) + ' h ' + (x % 60 ? pad(x % 60) : ''); }
+
+  // ---------- accès au script du Sheet TERRAIN LENBOR ----------
+  var attente = null;
+  function demanderCode(msg) {
+    if (attente) return attente;
+    attente = new Promise(function (ok) {
+      var w = el('div'); w.id = 'code';
+      w.innerHTML = '<form><img src="logo.png" alt=""><b>Code Terrain</b><p></p><input type="password" autocomplete="off" aria-label="Code"><button type="submit">Valider</button></form>';
+      w.querySelector('p').textContent = msg || 'Ton code personnel, à taper une seule fois sur ce téléphone.';
+      document.body.appendChild(w); var i = w.querySelector('input'); setTimeout(function () { i.focus(); }, 50);
+      w.querySelector('form').onsubmit = function (e) { e.preventDefault(); if (!i.value.trim()) return; set(CLE, i.value.trim()); w.remove(); attente = null; ok(); };
+    });
+    return attente;
+  }
+  function appel() {
+    if (!window.TERRAIN_URL) return Promise.reject(new Error('Adresse du script pas encore renseignée (config.js)'));
+    var go = function () {
+      return fetch(window.TERRAIN_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'getTerrain', key: get(CLE) }) })
+        .then(function (r) { if (!r.ok) throw new Error('Réseau : ' + r.status); return r.json(); })
+        .then(function (j) { if (j.ok) return j.data; if (/^CODE:/.test(j.error)) { var e = new Error('code'); e.code = true; throw e; } throw new Error(j.error || 'Erreur'); });
+    };
+    var essai = function () {
+      return (get(CLE) ? Promise.resolve() : demanderCode()).then(go).catch(function (e) {
+        if (e.code) { set(CLE, ''); return demanderCode('Code incorrect, réessaie.').then(essai); }
+        if (e instanceof TypeError) throw new Error('Pas de connexion internet');
+        throw e;
+      });
+    };
+    return essai();
+  }
+  function charger() {
+    $('refresh').style.opacity = '.4';
+    return appel().then(function (d) { D = d; set(CACHE, JSON.stringify(d)); $('err').hidden = true; tout(); })
+      .catch(function (e) { $('err').hidden = false; $('err').textContent = (D ? 'Données de la dernière ouverture. ' : '') + 'Mise à jour impossible : ' + e.message; if (!D) tout(); })
+      .then(function () { $('refresh').style.opacity = ''; });
+  }
+
+  // ---------- CA ----------
+  function rendreCA() {
+    var s = $('s-ca'), bd = s.querySelector('.bd') || el('div', 'bd'); bd.innerHTML = ''; s.appendChild(bd);
+    var C = D && D.ca && D.ca.date === jour() ? D.ca : null;
+    if (!C || C.prev == null) { bd.append(el('div', 'vide', 'Pas encore de CA prévu pour aujourd’hui (envoyé par le TDB).')); $('ca-k').textContent = ''; return; }
+    var g = el('div', 'ca'), m = minutes(), hn = Math.floor(m / 60) % 24, cum = 0;
+    (C.h || []).forEach(function (x) { var h = +x[0], o = h < 5 ? h + 24 : h; if (o * 60 + 60 <= m) cum += x[1]; else if (o * 60 <= m) cum += x[1] * (m - o * 60) / 60; });
+    var a = el('div'); a.append(el('div', 'k', 'Prévu aujourd’hui'), el('div', 'big', EUR(C.prev)));
+    if (C.n1) a.append(el('div', 's', 'N-1 : ' + EUR(C.n1) + ' (' + PCT(C.prev, C.n1) + ')'));
+    var b = el('div', 'r'); if (C.h && C.h.length) b.append(el('div', 'k', 'Prévu à ' + hm(m)), el('div', 'mid', EUR(cum)), el('div', 's', Math.round(cum / C.prev * 100) + ' % de la journée'));
+    g.append(a, b);
+    if (C.h && C.h.length) { var bar = el('div', 'bar'), i = el('i'); i.style.width = Math.min(100, cum / C.prev * 100) + '%'; bar.append(i); g.append(bar); }
+    var H = C.hier || {}; if (H.ca != null) { var y = el('div', 's'); y.style.gridColumn = '1 / -1'; y.append('Hier : ' + EUR(H.ca) + ' ');
+      if (H.prev) y.append(el('b', H.ca >= H.prev ? 'up' : 'dn', (H.ca >= H.prev ? '▲ ' : '▼ ') + PCT(H.ca, H.prev) + ' vs prévu'));
+      if (H.n1) y.append(' · ' + PCT(H.ca, H.n1) + ' vs N-1'); g.append(y); }
+    if (C.h && C.h.length) {
+      g.append(el('div', 'more', OUV ? '▴ Masquer' : '▾ Toucher pour le détail heure par heure'));
+      if (OUV) { var hr = el('div', 'hrs'), mx = Math.max.apply(null, C.h.map(function (x) { return x[1]; }));
+        C.h.forEach(function (x) { var h = +x[0], o = (h < 5 ? h + 24 : h) * 60, r = el('div', o + 60 <= m ? 'pass' : o <= m ? 'now' : ''), sp = el('span'), ii = el('i'); ii.style.width = Math.round(x[1] / mx * 100) + '%'; sp.append(ii, el('em', '', EUR(x[1]))); r.append(el('b', '', h + 'h'), sp); hr.append(r); });
+        g.append(hr); }
+    }
+    g.onclick = function () { OUV = !OUV; rendreCA(); };
+    bd.append(g); $('ca-k').textContent = '';
+  }
+
+  // ---------- planning : présents et prochains arrivants ----------
+  function creneaux(h) { var out = []; String(h || '').split('/').forEach(function (s) { var x = s.match(/(\d{1,2})[:h](\d{2})\D+(\d{1,2})[:h](\d{2})/); if (!x) return;
+    var f = function (a, b) { a = +a; return (a < 5 ? a + 24 : a) * 60 + +b; }, d = f(x[1], x[2]), z = f(x[3], x[4]); if (z <= d) z += 1440; out.push([d, z]); }); return out; }
+  function rendrePlanning() {
+    var s = $('s-staff'), a = $('s-arr'); [s, a].forEach(function (x) { while (x.children.length > 1) x.removeChild(x.lastChild); });
+    var P = D && D.date === jour() ? D.plan : null;
+    if (!P) { s.append(el('div', 'vide', 'Pas de planning pour aujourd’hui (envoyé par le TDB).')); a.append(el('div', 'vide', '—')); $('st-k').textContent = ''; return; }
+    var m = minutes(), pres = [], next = [], tot = 0;
+    P.forEach(function (r) { if (r.syn) return; var c = creneaux(r.h); if (!c.length) return; tot++;
+      c.forEach(function (x) { if (m >= x[0] && m < x[1]) pres.push({ r: r, fin: x[1] }); else if (x[0] > m) next.push({ r: r, deb: x[0], fin: x[1] }); }); });
+    var enca = pres.filter(function (p) { return p.r.t === 'enca'; }).length;
+    var cnt = el('div', 'cnt'), c1 = el('div', 'r'), c2 = el('div'), c3 = el('div');
+    c1.append(el('b', '', pres.length), el('span', '', 'présents')); c2.append(el('b', '', enca), el('span', '', 'encadrants')); c3.append(el('b', '', pres.length - enca), el('span', '', 'équipiers'));
+    cnt.append(c1, c2, c3); s.append(cnt); $('st-k').textContent = tot + ' au planning aujourd’hui';
+    var ul = el('ul', 'pp');
+    pres.sort(function (x, y) { return (x.r.t === 'enca' ? 0 : 1) - (y.r.t === 'enca' ? 0 : 1) || x.fin - y.fin; }).forEach(function (p) {
+      var li = el('li'), n = el('span', 'n', p.r.n); if (p.r.t === 'enca') n.append(el('span', 'tg', 'enca'));
+      var reste = p.fin - m, f = el('span', 'f' + (reste <= 30 ? ' bt' : ''), 'fin ' + hm(p.fin)); f.title = 'Part dans ' + dans(reste);
+      li.append(n, el('span', 'h', p.r.h), f); ul.append(li); });
+    if (!pres.length) s.append(el('div', 'vide', 'Personne au planning en ce moment.')); else s.append(ul);
+    next.sort(function (x, y) { return x.deb - y.deb; });
+    if (!next.length) { a.append(el('div', 'vide', 'Plus personne n’arrive aujourd’hui.')); return; }
+    var g = el('div', 'arr');
+    next.slice(0, 2).forEach(function (x) { var d = el('div'); d.append(el('b', '', hm(x.deb)), el('em', '', 'dans ' + dans(x.deb - m)), el('span', '', x.r.n + (x.r.t === 'enca' ? ' (enca)' : '')), el('small', '', 'jusqu’à ' + hm(x.fin))); g.append(d); });
+    a.append(g);
+  }
+
+  // ---------- Quantité HC (même calcul que l'app des tablettes : 1 h 30 à l'instant T) ----------
+  var HCP = [['tenders', 'Tenders', '#b5763a', 36], ['wings', 'Hot Wings', '#ffd23f', 60], ['filetOR', 'Filet OR', '#3d8bff', 0], ['zinger', 'Zinger', '#ff4d6d', 0], ['mini', 'Mini filet', '#b26bff', 0]];
+  function rendreHC() {
+    var s = $('s-hc'); while (s.children.length > 1) s.removeChild(s.lastChild);
+    var H = D && D.hc, m = minutes();
+    if (!H || H.date !== jour() || !H.segs) { s.append(el('div', 'vide', 'Pas encore de données pour aujourd’hui (envoyées par le TDB).')); return; }
+    var fin = H.segs[H.segs.length - 1].b; if (m >= fin) { s.append(el('div', 'vide', 'Restaurant fermé.')); return; }
+    var w0 = Math.max(m, H.segs[0].a), w1 = w0 + 90;
+    s.append(el('div', 'hc-s', (m < H.segs[0].a ? 'Pour l’ouverture : ' : 'Pour tenir 1 h 30 : ') + hm(w0) + ' → ' + hm(Math.min(w1, fin))));
+    var g = el('div', 'hc-g');
+    HCP.forEach(function (p) {
+      var q = 0; H.segs.forEach(function (sg) { var o = Math.min(sg.b, w1) - Math.max(sg.a, w0); if (o > 0) q += (sg.q[p[0]] || 0) * o / (sg.b - sg.a); });
+      var c = el('div', 'hc-p'); c.style.setProperty('--c', p[2]); c.append(el('span', '', p[1]));
+      if (p[3]) { var sacs = Math.ceil(q / p[3] * 10) / 10; c.append(el('b', '', FR(sacs)), el('em', '', sacs > 1 ? 'sacs' : 'sac'), el('small', '', '≈ ' + Math.ceil(q) + ' pcs')); }
+      else c.append(el('b', '', Math.ceil(q)), el('em', '', 'pcs'));
+      var G = H.garde && H.garde[p[0]]; if (G) { var ex = G.exclu ? G.exclu.slice(8) + '/' + G.exclu.slice(5, 7) : ''; c.append(el('small', 'gf', G.mode === 'mardis' ? '2 mardis sur 3 (' + ex + ' écarté)' : 'conso 6 derniers jours')); }
+      g.append(c);
+    });
+    s.append(g);
+  }
+
+  // ---------- TPS : OPEN / APREM / SOIR (onglets TPS 1-3 du Sniper, conso théorique MMX) ----------
+  function rendreTPS() {
+    var s = $('s-tps'); while (s.children.length > 1) s.removeChild(s.lastChild);
+    var T = D && D.tps;
+    if (!T || T.date !== jour()) { s.append(el('div', 'vide', 'Pas encore de TPS pour aujourd’hui (envoyé par le TDB).')); return; }
+    var h = new Date().getHours(); if (!TAB) TAB = h >= 5 && h < 12 ? 'o' : h >= 5 && h < 19 ? 'am' : 's';
+    var tabs = el('div', 'tabs');
+    [['o', 'Open', 'besoin du jour'], ['am', 'Aprem', '½ jour + demain'], ['s', 'Soir', 'pour demain']].forEach(function (x) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(TAB === x[0])); b.append(x[1], el('i', '', x[2])); b.onclick = function () { TAB = x[0]; rendreTPS(); }; tabs.append(b); });
+    s.append(tabs);
+    var t = el('table', 'tps');
+    T.p.forEach(function (p) { var v = p[TAB], tr = el('tr', !v ? 'z' : ''), q = el('td', 'q');
+      q.append(v == null ? '—' : FR(v)); if (v != null) q.append(el('small', '', p.u === 'sac' ? (v > 1 ? 'sacs' : 'sac') : (v > 1 ? 'unités' : 'unité')));
+      var c = el('td', 'c', p.c == null ? '' : FR(p.c) + ' /1000'); c.title = 'Conso théorique MMX pour 1000 € de CA';
+      tr.append(el('td', '', p.n), c, q); t.append(tr); });
+    s.append(t);
+    var f = function (L) { return (L || []).map(function (d) { return d.slice(8, 10) + '/' + d.slice(5, 7); }).join(', '); };
+    s.append(el('div', 'note', 'Conso théorique MMX des 3 derniers mêmes jours (' + f(TAB === 's' ? T.src1 : T.src) + ')' + (TAB === 'am' ? ' et de demain (' + f(T.src1) + ')' : '') +
+      ' × CA prévu' + (TAB === 'o' ? ' ' + (T.prev ? EUR(T.prev) : '?') : TAB === 's' ? ' de demain ' + (T.prev1 ? EUR(T.prev1) : '?') : ' ' + (T.prev ? EUR(T.prev) : '?') + ' / demain ' + (T.prev1 ? EUR(T.prev1) : '?')) + '. Ajustements et arrondis du Sniper.'));
+  }
+
+  function tout() {
+    var d = new Date(); $('date').textContent = JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; $('heure').textContent = hm(d.getHours() * 60 + d.getMinutes());
+    rendreCA(); rendrePlanning(); rendreHC(); rendreTPS();
+    $('maj').textContent = D && D.maj ? 'Envoyé par le TDB le ' + D.maj : '';
+  }
+  try { D = JSON.parse(get(CACHE) || 'null'); } catch (e) {}
+  tout(); charger();
+  setInterval(tout, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tout(); charger(); } });
+  $('refresh').onclick = charger;
+  $('oubli').onclick = function () { set(CLE, ''); alert('Le code sera redemandé.'); charger(); };
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+})();
+</script>
+</body>
+</html>
