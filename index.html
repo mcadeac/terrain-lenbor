@@ -106,8 +106,62 @@
   #code p { margin:0; color:var(--mut); font-size:14px; }
   #code input { font:inherit; font-size:20px; padding:12px; border:2px solid var(--ink); border-radius:12px; text-align:center; }
   #code button { font:inherit; font-family:Oswald, sans-serif; font-size:18px; text-transform:uppercase; padding:12px; border:0; border-radius:999px; background:var(--red); color:#fff; }
+  /* ---------- Audit blanc ROCC ---------- */
+  .aud-c { padding:12px 14px; display:flex; flex-direction:column; gap:10px; }
+  .btn { font:inherit; font-family:Oswald, sans-serif; font-weight:600; font-size:17px; text-transform:uppercase; letter-spacing:.5px; border:0; border-radius:999px; background:var(--red); color:#fff; padding:12px 16px; cursor:pointer; width:100%; }
+  .btn.k { background:var(--ink); } .btn.l { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+  .btn:disabled { opacity:.5; }
+  .hist { list-style:none; margin:0; padding:0; }
+  .hist li { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .hist li:first-child { border-top:0; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 8px; font-size:12px; font-weight:700; color:#fff; background:var(--ok); white-space:nowrap; }
+  .pill.ns { background:var(--red); } .pill.g { background:#999; }
+  #aud { position:fixed; inset:0; z-index:15; background:var(--bg); display:flex; flex-direction:column; }
+  #aud[hidden] { display:none; }
+  #aud .ah { background:var(--ink); color:#fff; padding:calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px; display:flex; align-items:center; gap:10px; }
+  #aud .ah b { flex:1; font-family:Oswald, sans-serif; font-size:21px; text-transform:uppercase; letter-spacing:1px; }
+  #aud .ah button { background:none; border:0; color:#fff; font-size:26px; line-height:1; cursor:pointer; padding:2px 6px; }
+  #aud .sc { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px 12px; background:#fff; border-bottom:2px solid var(--ink); }
+  #aud .sc div { border-radius:10px; padding:5px 8px; background:var(--bg); font-size:12.5px; line-height:1.25; }
+  #aud .sc div b { font-family:Oswald, sans-serif; font-size:15px; text-transform:uppercase; display:block; }
+  #aud .sc div.ok { background:#e3f4e8; } #aud .sc div.ns { background:#fde3e7; }
+  #aud .sc .cd { grid-column:1 / -1; background:var(--red); color:#fff; font-weight:700; text-align:center; }
+  #aud .sc .cd[hidden] { display:none; }
+  #aud .at { display:flex; gap:6px; padding:8px 12px; overflow-x:auto; background:#fff; border-bottom:1px solid var(--line); }
+  #aud .at button { flex:none; font:inherit; font-size:14px; font-weight:700; border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:999px; padding:5px 12px; cursor:pointer; white-space:nowrap; }
+  #aud .at button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  #aud .at button i { font-style:normal; font-weight:400; opacity:.7; }
+  #aud .ab { flex:1; overflow-y:auto; padding:10px 12px calc(env(safe-area-inset-bottom, 0px) + 30px); -webkit-overflow-scrolling:touch; }
+  #aud h3 { margin:14px 2px 6px; font-family:Oswald, sans-serif; font-size:15px; text-transform:uppercase; letter-spacing:1px; color:#555; }
+  #aud h3:first-child { margin-top:2px; }
+  .it { background:#fff; border-radius:14px; border:2px solid #ddd; margin-bottom:8px; overflow:hidden; }
+  .it.ok { border-color:#9fd3ae; } .it.l1 { border-color:#f0b429; } .it.l3, .it.dev { border-color:var(--red); } .it.na { opacity:.6; }
+  .it .t { display:flex; gap:8px; align-items:flex-start; padding:10px 12px 6px; cursor:pointer; }
+  .it .t span.n { font-family:Oswald, sans-serif; font-weight:600; font-size:13px; background:var(--ink); color:#fff; border-radius:6px; padding:1px 6px; flex:none; margin-top:1px; }
+  .it .t b { flex:1; font-weight:700; font-size:15px; }
+  .it .t em { font-style:normal; font-size:11px; font-weight:700; color:var(--mut); white-space:nowrap; margin-top:2px; }
+  .it .v { padding:0 12px 8px; font-size:13.5px; color:#444; }
+  .it .v[hidden] { display:none; }
+  .it .bt { display:flex; gap:6px; padding:0 12px 10px; }
+  .it .bt button { flex:1; font:inherit; font-weight:700; font-size:14px; border:2px solid #ccc; background:#fff; border-radius:10px; padding:7px 2px; cursor:pointer; color:#333; }
+  .it .bt button[data-v="ok"][aria-pressed="true"] { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .it .bt button[data-v="l1"][aria-pressed="true"] { background:#f0b429; border-color:#f0b429; color:#1a1a1a; }
+  .it .bt button[data-v="l3"][aria-pressed="true"], .it .bt button[data-v="dev"][aria-pressed="true"] { background:var(--red); border-color:var(--red); color:#fff; }
+  .it .bt button[data-v="na"][aria-pressed="true"] { background:#777; border-color:#777; color:#fff; }
+  .it textarea { display:block; width:calc(100% - 24px); margin:0 12px 10px; font:inherit; font-size:14px; border:2px solid #ddd; border-radius:10px; padding:7px 9px; min-height:52px; resize:vertical; }
+  .bil { background:#fff; border-radius:14px; border:2px solid var(--ink); padding:12px 14px; margin-bottom:10px; }
+  .bil .big { font-family:Oswald, sans-serif; font-weight:700; font-size:28px; text-transform:uppercase; }
+  .bil .big.ok { color:var(--ok); } .bil .big.ns { color:var(--red); }
+  .bil ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .bil ul li { margin:4px 0; } .bil ul li small { color:var(--mut); display:block; }
+  .bil label { display:block; font-size:13px; font-weight:700; color:var(--mut); margin-bottom:4px; }
+  .bil input { width:100%; font:inherit; font-size:16px; border:2px solid var(--ink); border-radius:10px; padding:9px 10px; }
+  .bil .row { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .etat { font-size:13.5px; text-align:center; color:var(--mut); }
+  .etat.ko { color:var(--red); font-weight:700; } .etat.ok { color:var(--ok); font-weight:700; }
+  .aud-c .k { font-size:11.5px; text-transform:uppercase; letter-spacing:.8px; font-weight:700; color:var(--mut); margin-top:4px; }
 </style>
-<script src="config.js?v=202612011900"></script>
+<script src="config.js?v=202612121700"></script>
 </head>
 <body>
 <header>
@@ -124,6 +178,7 @@
   <section class="card" id="s-arr"><h2>2 prochains arrivants</h2><div class="vide">Chargement…</div></section>
   <section class="card" id="s-hc"><h2>Quantité HC</h2><div class="vide">Chargement…</div></section>
   <section class="card" id="s-tps"><h2>TPS <small>sorties de décongélation</small></h2><div class="vide">Chargement…</div></section>
+  <section class="card" id="s-aud"><h2>Audit blanc ROCC <small>2027</small></h2><div class="vide">Chargement…</div></section>
   <div class="foot"><span id="maj"></span><button type="button" id="oubli">Changer le code</button></div>
 </main>
 <script>
@@ -158,10 +213,10 @@
     });
     return attente;
   }
-  function appel() {
+  function appel(fn, arg) {
     if (!window.TERRAIN_URL) return Promise.reject(new Error('Adresse du script pas encore renseignée (config.js)'));
     var go = function () {
-      return fetch(window.TERRAIN_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'getTerrain', key: get(CLE) }) })
+      return fetch(window.TERRAIN_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn || 'getTerrain', arg: arg === undefined ? null : arg, key: get(CLE) }) })
         .then(function (r) { if (!r.ok) throw new Error('Réseau : ' + r.status); return r.json(); })
         .then(function (j) { if (j.ok) return j.data; if (/^CODE:/.test(j.error)) { var e = new Error('code'); e.code = true; throw e; } throw new Error(j.error || 'Erreur'); });
     };
@@ -275,13 +330,131 @@
       ' × CA prévu' + (TAB === 'o' ? ' ' + (T.prev ? EUR(T.prev) : '?') : TAB === 's' ? ' de demain ' + (T.prev1 ? EUR(T.prev1) : '?') : ' ' + (T.prev ? EUR(T.prev) : '?') + ' / demain ' + (T.prev1 ? EUR(T.prev1) : '?')) + '. Ajustements et arrondis du Sniper.'));
   }
 
+  // ---------- Audit blanc ROCC 2027 ----------
+  // Les points de contrôle sont dans le Sheet privé (onglet « Grille ROCC »), jamais dans ce dépôt public.
+  // Notation ROCC : HSA non satisfaisant dès 1 L3 ou 10 L1 ; OPS non satisfaisant dès 8 L1 ; ROCC satisfaisant si les deux le sont.
+  var GR = null, AU = null, AUH = null, AVUE = 'HSA', AGRP = 'section', AOUV = {};
+  try { GR = JSON.parse(get('ter_grille') || 'null'); AU = JSON.parse(get('ter_audit') || 'null'); AUH = JSON.parse(get('ter_audits') || 'null'); } catch (e) {}
+  function audSave() { set('ter_audit', AU ? JSON.stringify(AU) : ''); }
+  function grille() { return appel('getGrille').then(function (g) { if (g && g.length) { GR = g; set('ter_grille', JSON.stringify(g)); } return GR; }); }
+  function cle(r) { return r.p + '|' + r.n + '|' + r.t; }
+  function choix(r) { var n = r.niv; if (n === 'CD') return [['ok', 'OK'], ['dev', 'Dévié']]; if (n === 'Observé') return [['ok', 'OK'], ['l1', 'À revoir'], ['na', 'N/A']];
+    var L = [['ok', 'OK']]; if (/L1/.test(n)) L.push(['l1', 'L1']); if (/L3/.test(n)) L.push(['l3', 'L3']); L.push(['na', 'N/A']); return L; }
+  function score() {
+    var s = { l3: 0, l1h: 0, l1o: 0, cd: 0, fait: 0, tot: 0 }; if (!GR || !AU) return s;
+    GR.forEach(function (r) { var x = AU.r[cle(r)]; s.tot++; if (!x || !x.v) return; s.fait++;
+      if (r.niv === 'Observé') return;
+      if (r.p === 'HSA') { if (x.v === 'l3') s.l3++; else if (x.v === 'l1') s.l1h++; }
+      else if (r.p === 'OPS' && x.v === 'l1') s.l1o++;
+      else if (r.p === 'CD' && x.v === 'dev') s.cd++; });
+    s.hsa = s.l3 >= 1 || s.l1h >= 10 ? 'Non satisfaisant' : 'Satisfaisant'; s.ops = s.l1o >= 8 ? 'Non satisfaisant' : 'Satisfaisant';
+    s.res = s.hsa === 'Satisfaisant' && s.ops === 'Satisfaisant' ? 'Satisfaisant' : 'Non satisfaisant'; return s;
+  }
+  function rendreAudCarte() {
+    var s = $('s-aud'); if (!s) return; while (s.children.length > 1) s.removeChild(s.lastChild);
+    var c = el('div', 'aud-c'), sc = score();
+    var b = el('button', 'btn', AU ? 'Reprendre l’audit en cours (' + sc.fait + '/' + sc.tot + ')' : 'Démarrer un audit blanc'); b.type = 'button';
+    b.onclick = function () { ouvrirAudit(false); }; c.append(b);
+    if (AU) { var n = el('button', 'btn l', 'Recommencer à zéro'); n.type = 'button'; n.onclick = function () { if (confirm('Effacer l’audit en cours et en commencer un nouveau ?')) ouvrirAudit(true); }; c.append(n); }
+    var H = AUH || [];
+    if (H.length) { c.append(el('div', 'k', 'Derniers audits blancs')); var ul = el('ul', 'hist');
+      H.slice(0, 4).forEach(function (a) { var li = el('li'), g = el('span', '', a.date + (a.par ? ' · ' + a.par : '')), d = el('span');
+        d.append(el('span', 'pill' + (a.res === 'Satisfaisant' ? '' : ' ns'), a.res === 'Satisfaisant' ? 'OK' : 'NS'), ' ' + a.l3 + ' L3 · ' + a.l1h + ' L1 HSA · ' + a.l1o + ' L1 OPS'); li.append(g, d); ul.append(li); });
+      c.append(ul); }
+    s.append(c);
+  }
+  function ouvrirAudit(neuf) {
+    if (neuf || !AU) { var d = new Date(); AU = { id: 'ab' + d.getTime().toString(36), debut: d.toISOString(), r: {}, par: get('ter_auditeur') }; audSave(); }
+    var o = $('aud'); if (!o) { o = el('div'); o.id = 'aud'; document.body.appendChild(o); }
+    o.hidden = false; document.body.style.overflow = 'hidden'; AVUE = AVUE || 'HSA';
+    rendreAudit();
+    if (!GR) grille().then(rendreAudit).catch(function (e) { var ab = o.querySelector('.ab'); if (ab) { ab.innerHTML = ''; ab.append(el('div', 'etat ko', /Fonction inconnue/.test(e.message) ? 'Le script du Sheet TERRAIN LENBOR doit être mis à jour (nouvelle version) pour l’audit blanc.' : 'Grille indisponible : ' + e.message)); } });
+    else grille().then(function () { rendreAudit(); }).catch(function () {});
+  }
+  function fermerAudit() { $('aud').hidden = true; document.body.style.overflow = ''; rendreAudCarte(); }
+  function rendreScore(box) {
+    var s = score(); box.innerHTML = '';
+    var h = el('div', s.hsa === 'Satisfaisant' ? 'ok' : 'ns'); h.append(el('b', '', 'HSA · ' + (s.hsa === 'Satisfaisant' ? 'OK' : 'NS')), s.l3 + ' L3 (0 max) · ' + s.l1h + ' L1 (9 max)');
+    var p = el('div', s.ops === 'Satisfaisant' ? 'ok' : 'ns'); p.append(el('b', '', 'OPS · ' + (s.ops === 'Satisfaisant' ? 'OK' : 'NS')), s.l1o + ' L1 (7 max) · ' + s.fait + '/' + s.tot + ' vus');
+    var c = el('div', 'cd', '⚠ ' + s.cd + ' closure decision : appeler la qualité / le coach'); c.hidden = !s.cd;
+    box.append(h, p, c);
+  }
+  function rendreAudit() {
+    var o = $('aud'); o.innerHTML = '';
+    var hd = el('div', 'ah'), x = el('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer (l’audit reste enregistré)'); x.onclick = fermerAudit;
+    hd.append(el('b', '', 'Audit blanc'), x); o.append(hd);
+    var sc = el('div', 'sc'); rendreScore(sc); o.append(sc);
+    var tabs = el('div', 'at'), cpt = function (p) { return GR ? GR.filter(function (r) { return r.p === p; }).length : 0; };
+    [['HSA', 'HSA', cpt('HSA')], ['OPS', 'OPS', cpt('OPS')], ['CD', 'Closure', cpt('CD')], ['BIL', 'Bilan', '']].forEach(function (t) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(AVUE === t[0])); b.append(t[1]); if (t[2] !== '') b.append(' ', el('i', '', t[2]));
+      b.onclick = function () { AVUE = t[0]; rendreAudit(); }; tabs.append(b); });
+    if (AVUE !== 'BIL' && AVUE !== 'CD') { var g = el('button'); g.type = 'button'; g.textContent = AGRP === 'section' ? '⇅ Par moment' : '⇅ Par section'; g.title = 'Classer par section ou par moment de l’audit (arrivée, avant l’ouverture, pendant le service, documents)';
+      g.onclick = function () { AGRP = AGRP === 'section' ? 'moment' : 'section'; rendreAudit(); }; tabs.append(g); }
+    o.append(tabs);
+    var ab = el('div', 'ab'); o.append(ab);
+    if (!GR) { ab.append(el('div', 'etat', 'Chargement de la grille…')); return; }
+    if (AVUE === 'BIL') { rendreBilan(ab); return; }
+    var L = GR.filter(function (r) { return r.p === AVUE; }), ORD = ['Arrivée', 'Avant ouverture', 'Pendant', 'Documents'], grp = {}, ordre = [];
+    L.forEach(function (r) { var k = AGRP === 'moment' && AVUE !== 'CD' ? (r.m || 'Autre') : r.s; if (!grp[k]) { grp[k] = []; ordre.push(k); } grp[k].push(r); });
+    if (AGRP === 'moment') ordre.sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); });
+    ordre.forEach(function (k) { ab.append(el('h3', '', AGRP === 'moment' && k === 'Pendant' ? 'Pendant le service' : k)); grp[k].forEach(function (r) { ab.append(item(r, sc)); }); });
+  }
+  function item(r, sc) {
+    var k = cle(r), x = AU.r[k] || {}, d = el('div', 'it' + (x.v ? ' ' + x.v : ''));
+    var t = el('div', 't'); if (r.n) t.append(el('span', 'n', r.n)); t.append(el('b', '', r.t), el('em', '', r.niv === 'CD' ? 'CLOSURE' : r.niv));
+    var v = el('div', 'v', r.v || ''); v.hidden = !AOUV[k] && !!x.v; t.onclick = function () { AOUV[k] = v.hidden; v.hidden = !v.hidden; };
+    d.append(t); if (r.v) d.append(v);
+    var bt = el('div', 'bt'), ta = null;
+    choix(r).forEach(function (c) { var b = el('button', '', c[1]); b.type = 'button'; b.dataset.v = c[0]; b.setAttribute('aria-pressed', String(x.v === c[0]));
+      b.onclick = function () { var y = AU.r[k] || {}; y.v = y.v === c[0] ? '' : c[0]; if (!y.v && !y.c) delete AU.r[k]; else AU.r[k] = y; audSave();
+        var nd = item(r, sc); d.replaceWith(nd); rendreScore(sc); if (/l1|l3|dev/.test(y.v || '')) { var z = nd.querySelector('textarea'); if (z && !z.value) z.focus(); } };
+      bt.append(b); });
+    d.append(bt);
+    if (/l1|l3|dev/.test(x.v || '') || x.c) { ta = el('textarea'); ta.placeholder = 'Constat : quoi, où, qui (fait constater à…)'; ta.value = x.c || '';
+      ta.oninput = function () { var y = AU.r[k] || (AU.r[k] = {}); y.c = ta.value; audSave(); }; d.append(ta); }
+    return d;
+  }
+  function devs() { var out = []; GR.forEach(function (r) { var x = AU.r[cle(r)]; if (x && /l1|l3|dev/.test(x.v || '')) out.push({ r: r, x: x }); });
+    var rang = { dev: 0, l3: 1, l1: 2 }; return out.sort(function (a, b) { return rang[a.x.v] - rang[b.x.v]; }); }
+  function resume() { var s = score(), d = new Date(AU.debut), L = devs();
+    var lab = function (v, p) { return v === 'dev' ? 'CLOSURE' : (p === 'OPS' ? 'OPS ' : 'HSA ') + v.toUpperCase(); };
+    return 'Audit blanc ROCC du ' + d.toLocaleDateString('fr-FR') + (AU.par ? ' par ' + AU.par : '') + '\n' +
+      'Résultat : ' + s.res.toUpperCase() + ' (HSA ' + s.hsa + ' : ' + s.l3 + ' L3, ' + s.l1h + ' L1 · OPS ' + s.ops + ' : ' + s.l1o + ' L1' + (s.cd ? ' · ' + s.cd + ' closure decision' : '') + ')\n\n' +
+      (L.length ? 'À corriger :\n' + L.map(function (o) { return '- [' + lab(o.x.v, o.r.p) + '] ' + (o.r.n ? o.r.n + ' ' : '') + o.r.t + (o.x.c ? ' : ' + o.x.c : ''); }).join('\n') : 'Aucune déviation.'); }
+  function rendreBilan(ab) {
+    var s = score(), L = devs(), b = el('div', 'bil');
+    b.append(el('div', 'k', 'Résultat de l’audit blanc'), el('div', 'big ' + (s.res === 'Satisfaisant' ? 'ok' : 'ns'), s.res));
+    b.append(el('div', 's', 'HSA : ' + s.hsa + ' (' + s.l3 + ' L3, ' + s.l1h + ' L1) · OPS : ' + s.ops + ' (' + s.l1o + ' L1)' + (s.cd ? ' · ' + s.cd + ' closure decision' : '') + ' · ' + s.fait + ' points vus sur ' + s.tot));
+    if (L.length) { var ul = el('ul'); L.forEach(function (o) { var li = el('li'); li.append(el('b', '', (o.x.v === 'dev' ? 'CLOSURE' : o.x.v.toUpperCase()) + ' · '), (o.r.n ? o.r.n + ' ' : '') + o.r.t); if (o.x.c) li.append(el('small', '', o.x.c)); ul.append(li); }); b.append(ul); }
+    else b.append(el('div', 's', 'Aucune déviation notée.'));
+    ab.append(b);
+    var f = el('div', 'bil'), lb = el('label', '', 'Auditeur'), inp = el('input'); inp.value = AU.par || ''; inp.placeholder = 'Ton prénom';
+    inp.oninput = function () { AU.par = inp.value.trim(); set('ter_auditeur', AU.par); audSave(); };
+    var row = el('div', 'row'), ok = el('button', 'btn', 'Terminer et enregistrer'), pt = el('button', 'btn k', 'Partager le résumé'), et = el('div', 'etat');
+    ok.type = pt.type = 'button';
+    pt.onclick = function () { var t = resume(); if (navigator.share) navigator.share({ title: 'Audit blanc ROCC', text: t }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { et.className = 'etat ok'; et.textContent = 'Résumé copié'; }); };
+    ok.onclick = function () {
+      if (s.fait < s.tot && !confirm(s.tot - s.fait + ' points pas encore vus. Enregistrer quand même ?')) return;
+      var d = new Date(AU.debut), sc2 = score(), lab = function (o) { return '[' + (o.x.v === 'dev' ? 'CLOSURE' : (o.r.p === 'OPS' ? 'OPS ' : 'HSA ') + o.x.v.toUpperCase()) + '] ' + (o.r.n ? o.r.n + ' ' : '') + o.r.t + (o.x.c ? ' : ' + o.x.c : ''); };
+      var a = { id: AU.id, date: d.toLocaleDateString('fr-FR'), heure: pad(d.getHours()) + 'h' + pad(d.getMinutes()), par: AU.par || '', hsa: sc2.hsa, ops: sc2.ops, res: sc2.res, l3: sc2.l3, l1h: sc2.l1h, l1o: sc2.l1o, dev: devs().map(lab).join('\n'), detail: AU.r };
+      ok.disabled = true; et.className = 'etat'; et.textContent = 'Enregistrement…';
+      appel('enregistrerAudit', a).then(function () {
+        AUH = [a].concat((AUH || []).filter(function (h) { return h.id !== a.id; })).slice(0, 20); set('ter_audits', JSON.stringify(AUH));
+        AU = null; audSave(); et.className = 'etat ok'; et.textContent = '✓ Enregistré dans le Sheet (onglet Audits blancs)'; setTimeout(fermerAudit, 1200);
+      }).catch(function (e) { ok.disabled = false; et.className = 'etat ko'; et.textContent = (/Fonction inconnue/.test(e.message) ? 'Script du Sheet à mettre à jour. ' : 'Pas enregistré : ' + e.message + '. ') + 'L’audit reste gardé sur le téléphone.'; });
+    };
+    row.append(ok, pt, et); f.append(lb, inp, row); ab.append(f);
+  }
+  function audHist() { appel('getAudits').then(function (L) { if (L) { AUH = L; set('ter_audits', JSON.stringify(L)); rendreAudCarte(); } }).catch(function () {}); }
+
   function tout() {
     var d = new Date(); $('date').textContent = JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; $('heure').textContent = hm(d.getHours() * 60 + d.getMinutes());
-    rendreCA(); rendrePlanning(); rendreHC(); rendreTPS();
+    rendreCA(); rendrePlanning(); rendreHC(); rendreTPS(); rendreAudCarte();
     $('maj').textContent = D && D.maj ? 'Envoyé par le TDB le ' + D.maj : '';
   }
   try { D = JSON.parse(get(CACHE) || 'null'); } catch (e) {}
-  tout(); charger();
+  tout(); charger().then(audHist);
   setInterval(tout, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tout(); charger(); } });
   $('refresh').onclick = charger;
