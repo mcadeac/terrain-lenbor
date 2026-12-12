@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root { --red:#e4002b; --ink:#1a1a1a; --mut:#666; --line:#e3e3e3; --bg:#f4f4f4; --ok:#137a37; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -27,6 +27,8 @@
   header .t span { font-size:13px; color:#cfcfcf; }
   header .h { font-family:Oswald, sans-serif; font-weight:600; font-size:28px; }
   header button { background:none; border:0; color:#fff; font-size:22px; padding:4px; cursor:pointer; }
+  header button.tourne { animation:tr 1s linear infinite; opacity:.6; }
+  @keyframes tr { to { transform:rotate(360deg); } }
   .band { height:8px; background:repeating-linear-gradient(90deg, var(--red) 0 28px, #fff 28px 40px); }
   main { max-width:620px; margin:0 auto; padding:12px 12px calc(env(safe-area-inset-bottom, 0px) + 28px); display:flex; flex-direction:column; gap:12px; }
   .card { background:#fff; border-radius:18px; border:2px solid var(--ink); overflow:hidden; }
@@ -229,11 +231,13 @@
     };
     return essai();
   }
+  var ENCOURS = null;
   function charger() {
-    $('refresh').style.opacity = '.4';
-    return appel().then(function (d) { D = d; set(CACHE, JSON.stringify(d)); $('err').hidden = true; tout(); })
+    if (ENCOURS) return ENCOURS;
+    $('refresh').classList.add('tourne');
+    return ENCOURS = appel().then(function (d) { D = d; D._lu = Date.now(); set(CACHE, JSON.stringify(d)); $('err').hidden = true; tout(); })
       .catch(function (e) { $('err').hidden = false; $('err').textContent = (D ? 'Données de la dernière ouverture. ' : '') + 'Mise à jour impossible : ' + e.message; if (!D) tout(); })
-      .then(function () { $('refresh').style.opacity = ''; });
+      .then(function () { $('refresh').classList.remove('tourne'); ENCOURS = null; });
   }
 
   // ---------- CA ----------
@@ -366,7 +370,7 @@
   function ouvrirAudit(neuf) {
     if (neuf || !AU) { var d = new Date(); AU = { id: 'ab' + d.getTime().toString(36), debut: d.toISOString(), r: {}, par: get('ter_auditeur') }; audSave(); }
     var o = $('aud'); if (!o) { o = el('div'); o.id = 'aud'; document.body.appendChild(o); }
-    o.hidden = false; document.body.style.overflow = 'hidden'; AVUE = AVUE || 'HSA';
+    o.hidden = false; document.body.style.overflow = 'hidden'; AVUE = AVUE || 'HSA'; audHist();
     rendreAudit();
     if (!GR) grille().then(rendreAudit).catch(function (e) { var ab = o.querySelector('.ab'); if (ab) { ab.innerHTML = ''; ab.append(el('div', 'etat ko', /Fonction inconnue/.test(e.message) ? 'Le script du Sheet TERRAIN LENBOR doit être mis à jour (nouvelle version) pour l’audit blanc.' : 'Grille indisponible : ' + e.message)); } });
     else grille().then(function () { rendreAudit(); }).catch(function () {});
@@ -451,10 +455,10 @@
   function tout() {
     var d = new Date(); $('date').textContent = JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; $('heure').textContent = hm(d.getHours() * 60 + d.getMinutes());
     rendreCA(); rendrePlanning(); rendreHC(); rendreTPS(); rendreAudCarte();
-    $('maj').textContent = D && D.maj ? 'Envoyé par le TDB le ' + D.maj : '';
+    $('maj').textContent = (D && D.maj ? 'Envoyé par le TDB le ' + D.maj : '') + (D && D._lu ? ' · actualisé à ' + hm(new Date(D._lu).getHours() * 60 + new Date(D._lu).getMinutes()) : '');
   }
   try { D = JSON.parse(get(CACHE) || 'null'); } catch (e) {}
-  tout(); charger().then(audHist);
+  tout(); charger();
   setInterval(tout, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tout(); charger(); } });
   $('refresh').onclick = charger;
